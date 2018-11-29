@@ -1,5 +1,6 @@
 ## Using LALInference to test General Relativity
 
-* How are ppN parameters handled in LALInference? How are they sampled?
-* Where are ppN terms applied to GR-based waveform templates?
-* What will be the cleanest way to add support for ppE parameters?
+**Q. How are ppN parameters handled in LALInference, i.e.:**
+1. How are they sampled? What sampling priors are available?,
+1. Where (in code) are ppN terms applied to GR-based waveform templates?
+1. What will be the cleanest way (in code) to add support for ppE parameters?
