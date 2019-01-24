@@ -1,3 +1,4 @@
+## Outline
 The broad question is _how well_ can we eliminate different alternative theories to GR with current and upcoming gravitational wave observations. What this translates to is how well can we measure those parameters that distinguish the GW solutions in alternative theories from those in GR. If we can measure them precisely enough, then we go and measure them for existing signals and see whether our measurements deviate from null (!!) or not. If we cannot measure them precisely enough with one signal, combining information from multiple signals would be useful, if possible. If we cannot measure them at all, then we have shown that those theories will remain unprobed, perhaps till we have LISA.
 
 Now, in the PPE framework, the gravitational waveform h_{nGR} emitted by binary black hole sources as per a GR-alternative theory has the following relation:
@@ -16,13 +17,17 @@ Further, when trying to measure extra-GR parameters from realistic extra-GR GW s
 Therefore in our studies, we will probe both a range of magnitude of extra-GR terms, and for the borderline-measurable cases we will probe both degeneracies (with GR parameters, and with model-NR differences).
 
 
-The task consists of two parts. First is to create suitable simulated GW signals for injection, and second to estimate posterior distribution for the PPE parameters using PPE+SEOB waveform templates. Once we have those posteriors we can invert relations between theory and PPE parameters and use those to obtain posteriors for theory dependent parameters.
+This task consists of two parts. First is to create suitable simulated GW signals for injection, and second to estimate posterior distribution for the PPE parameters using PPE+SEOB waveform templates. Once we have those posteriors we can invert relations between theory and PPE parameters and use those to obtain posteriors for theory dependent parameters.
 
-We plan to study two cases for start:
+Overall, we have `{\beta, b, BBH intrinsic parameters, BBH location & orientation parameters}` to sample injections over. As a first cut, we plan to study two cases for start:
 
-* For injections we use SXS catalog to provide the GR solution with PPE corrections applied to them. When analyzed with SEOB+PPE templates, our posteriors will pick up both PPE/GR-parameter degeneracy and SEOB-errors/PPE degeneracy.
+* For injections we use SXS catalog to provide the GR solution with PPE corrections applied to them. The catalog will fix `{source intrinsic parameters}` and we will only have to sample injections over `{\beta, b, source location/orientation parameters}`. We can fix the orientation to be optimal, so as to maximize the measurability of the signal, without loss of generality (?). Finally, we sample injections over `{\beta, b, source distance}`. When analyzed with SEOB+PPE templates, our posteriors will pick up both PPE/GR-parameter degeneracy and SEOB-errors/PPE degeneracy.
 * Replace injections to also be SEOB+PPE, rest the same as above. Now our posteriors will pick up only the PPE/GR-parameter degeneracy.
 
-For the first, one has to implement relations between theory and PPE parameters and their inverses, modify pycbc to accept and apply PPE corrections.
+
+## TODO
+* Implement relations between theory and PPE parameters and their inverses.
+* Modify pycbc to accept and apply PPE corrections.
+* Write script to read in catalog simulations, rescale them to input `source extrinsic parameters`, apply PPE corrections, and write it to disk in [Frame](http://pycbc.org/pycbc/latest/html/frame.html#writing-a-frame-file) format.
 
 
