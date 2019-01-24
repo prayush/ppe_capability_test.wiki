@@ -26,8 +26,6 @@ Overall, we have `{\beta, b, BBH intrinsic parameters, BBH location & orientatio
 
 
 ## TODO
-* Implement relations between theory and PPE parameters and their inverses.
-* Modify pycbc to accept and apply PPE corrections.
-* Write script to read in catalog simulations, rescale them to input `source extrinsic parameters`, apply PPE corrections, and write it to disk in [Frame](http://pycbc.org/pycbc/latest/html/frame.html#writing-a-frame-file) format.
+See project progress [here](https://github.com/prayush/ppe_capability_test/projects/1)
 
 
