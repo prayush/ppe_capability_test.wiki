@@ -25,7 +25,7 @@ Overall, we have `{\beta, b, BBH intrinsic parameters, BBH location & orientatio
 * Replace injections to also be SEOB+PPE, rest the same as above. Now our posteriors will pick up only the PPE/GR-parameter degeneracy.
 
 
-## TODO
+## Status
 See project progress [here](https://github.com/prayush/ppe_capability_test/projects/1)
 
 
