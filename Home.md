@@ -29,4 +29,4 @@ Overall, we have `{\beta, b, BBH intrinsic parameters, BBH location & orientatio
 See project progress [here](https://github.com/prayush/ppe_capability_test/projects/1)
 
 ## References
-* [ppE on GW150914 and GW151226](https://arxiv.org/pdf/1603.08955.pdf)
+[1] [ppE on GW150914 and GW151226](https://arxiv.org/pdf/1603.08955.pdf)
