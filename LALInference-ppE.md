@@ -8,6 +8,6 @@
 
 ## Test LALInfernce runs (submitted on 06/03/2019):
 1. Run on GW170814 on CIT
-   1. dchi0 /home/anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/dchi0
-   1. dchi0 and dbeta3  /home/anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/dchi0_dbeta3
-   1. dchi0, dbeta3, dalpha2 & dalpha3 /home/anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/dchi0_dbeta3_dalpha2_dalpha3
+   1. dchi0: `CIT:/home/anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/dchi0`
+   1. dchi0 and dbeta3: `CIT:/home/anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/dchi0_dbeta3`
+   1. dchi0, dbeta3, dalpha2 & dalpha3: `CIT:/home/anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/dchi0_dbeta3_dalpha2_dalpha3`
