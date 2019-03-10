@@ -11,3 +11,4 @@
    1. dchi0: `CIT:/home/anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/dchi0`
    1. dchi0 and dbeta3: `CIT:/home/anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/dchi0_dbeta3`
    1. dchi0, dbeta3, dalpha2 & dalpha3: `CIT:/home/anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/dchi0_dbeta3_dalpha2_dalpha3`
+   1. [The comparison is here|https://ldas-jobs.ligo.caltech.edu/~anuradha.gupta/ppe_capability_test/pe_runs/test_runs/050319/comparison/]
