@@ -19,7 +19,7 @@ Therefore in our studies, we will probe both a range of magnitude of extra-GR te
 
 This task consists of two parts. First is to create suitable simulated GW signals for injection, and second to estimate posterior distribution for the PPE parameters using PPE+SEOB waveform templates. Once we have those posteriors we can invert relations between theory and PPE parameters and use those to obtain posteriors for theory dependent parameters.
 
-Overall, we have `{\beta, b, BBH intrinsic parameters, BBH location & orientation parameters}` to sample injections over. As a first cut, we plan to study two cases for start:
+Overall, we have `{\beta, b, BBH intrinsic parameters, BBH location & orientation parameters}` to sample injections over. As a first cut, we plan to study two cases:
 
 * For injections we use SXS catalog to provide the GR solution with PPE corrections applied to them. The catalog will fix `{source intrinsic parameters}` and we will only have to sample injections over `{\beta, b, source location/orientation parameters}`. We can fix the orientation to be optimal, so as to maximize the measurability of the signal, without loss of generality (?). Finally, we sample injections over `{\beta, b, source distance}`. When analyzed with SEOB+PPE templates, our posteriors will pick up both PPE/GR-parameter degeneracy and SEOB-errors/PPE degeneracy.
 * Replace injections to also be SEOB+PPE, rest the same as above. Now our posteriors will pick up only the PPE/GR-parameter degeneracy.
