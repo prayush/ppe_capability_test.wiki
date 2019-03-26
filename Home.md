@@ -33,3 +33,5 @@ See project progress [here](https://github.com/prayush/ppe_capability_test/proje
 [1] [Introduction to ppE](https://arxiv.org/abs/1801.03208)
 
 [2] [ppE on GW150914 and GW151226](https://arxiv.org/abs/1603.08955)
+
+[3] [Tests of GR with GWTC-1 (O1+O2 catalog)](https://arxiv.org/abs/1903.04467)
