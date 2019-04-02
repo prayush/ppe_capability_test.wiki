@@ -1,14 +1,35 @@
+# Creating GR and extra-GR injections
 Technical details on which injections to use and how to create them go here.
 
-## Important PyCBC Links
- - [Main documentation page](https://pycbc.org/). See this for installation and tutorials.
- - Simulating Advanced LIGO noise: [here](http://pycbc.org/pycbc/latest/html/noise.html). This will use noise curves for GW detectors that are already pre-fed in LAL.
- - Using custom noise curves: [here](http://pycbc.org/pycbc/latest/html/psd.html). @prayush has [uploaded the noise curve](https://github.com/prayush/ppe_capability_test/tree/master/LIGOPsds) that is typically used to represent Advanced LIGO at its final design sensitivity. This should agree with the pre-fed PSD returned by the method `pycbc.psd.aLIGOZeroDetHighPower` (@gsb76 should verify).
- - Generating waveforms (GR based): [here](http://pycbc.org/pycbc/latest/html/waveform.html). Note that `pycbc.waveform` module is a thick wrapper around `lalsimulation`.
- - Filtering of time-series data with GW templates: [here](http://pycbc.org/pycbc/latest/html/filter.html).
- - Reading and writing GW "Frame" files: [here](http://pycbc.org/pycbc/latest/html/frame.html).
- - Accessing and manipulating data/results for published detections: [here](http://pycbc.org/pycbc/latest/html/catalog.html). **<<==**
- - Generating "hardware injections" with Pycbc: [here](http://pycbc.org/pycbc/latest/html/hwinj.html). This page explains what "hardware injections" are and how to create them.
+## Useful Links to get started (mostly using PyCBC)
+1. [LALSuite git repository](https://git.ligo.org/lscsoft/lalsuite/). Note: very sketchy documentation.
+1. [PyCBC documentation page](https://pycbc.org/). See this for installation and tutorials [1].
+1. Simulating Advanced LIGO noise: [here](http://pycbc.org/pycbc/latest/html/noise.html). This will use noise curves for GW detectors that are already pre-fed in LAL.
+1. Using custom noise curves: [here](http://pycbc.org/pycbc/latest/html/psd.html). @prayush has [uploaded the noise curve](https://github.com/prayush/ppe_capability_test/tree/master/LIGOPsds) that is typically used to represent Advanced LIGO at its final design sensitivity. This should agree with the pre-fed PSD returned by the method `pycbc.psd.aLIGOZeroDetHighPower` (@gsb76 should verify).
+1. Generating waveforms (GR based): [here](http://pycbc.org/pycbc/latest/html/waveform.html). Note that `pycbc.waveform` module is a thick wrapper around `lalsimulation`.
+1. Filtering of time-series data with GW templates: [here](http://pycbc.org/pycbc/latest/html/filter.html).
+1. Reading and writing GW "Frame" files: [here](http://pycbc.org/pycbc/latest/html/frame.html).
+1. Accessing and manipulating data/results for published detections: [here](http://pycbc.org/pycbc/latest/html/catalog.html). **<<==**
+1. Generating "hardware injections" with Pycbc: [here](http://pycbc.org/pycbc/latest/html/hwinj.html). This page explains what "hardware injections" are and how to create them.
+
+
+[1] The installation [doc](http://pycbc.org/pycbc/latest/html/install.html) for pycbc has instructions to install LALSuite as well, as that is former's dependency. Some notes:
+   - DO NOT do "Simple installation" with pip.
+   - DO NOT get a read-only copy of lalsuite, as the page above suggests. 
+   - Fork lalsuite to your own `git.ligo.org` space and use your fork.
+   - I personally recommend a "Virtualenv" installation. Although use of python `virtualenv` is optional.
+   - While configuring lalsuite, remove some of the flags that the page above suggests, i.e. replace
+```
+./configure --prefix=${VIRTUAL_ENV}/opt/lalsuite --enable-swig-python --disable-lalstochastic --disable-lalxml --disable-lalinference --disable-laldetchar --disable-lalapps
+```
+with 
+```
+./configure --prefix=${VIRTUAL_ENV}/opt/lalsuite  --enable-swig-python --enable-mpi --enable-openmp --disable-laldetchar
+```
+
+
+
+***
 
 
 ## Creating injections with NR waveforms directly (Anuradha):
