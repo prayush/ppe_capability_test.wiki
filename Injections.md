@@ -17,7 +17,7 @@ Technical details on which injections to use and how to create them go here.
    - DO NOT do "Simple installation" with pip.
    - DO NOT get a read-only copy of lalsuite, as the page above suggests. 
    - Fork lalsuite to your own `git.ligo.org` space and use your fork.
-   - I personally recommend a "Virtualenv" installation. Although use of python `virtualenv` is optional.
+   - @prayush recommends the "Virtualenv installation". Although use of python `virtualenv` is optional (and slow).
    - While configuring lalsuite, remove some of the flags that the page above suggests, i.e. replace
 ```
 ./configure --prefix=${VIRTUAL_ENV}/opt/lalsuite --enable-swig-python --disable-lalstochastic --disable-lalxml --disable-lalinference --disable-laldetchar --disable-lalapps
