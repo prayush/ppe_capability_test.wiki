@@ -110,3 +110,16 @@ pycbc_insert_frame_hwinj \
     --sample-rate 4096 \
     --low-frequency-cutoff 20
 ```
+
+
+***
+
+
+## TODO
+
+@gsb76 - Note that `pycbc_generate_hwinj` will take NR data and create a synthetic signal with it, that `pycbc_insert_frame_hwinj` will take and convert into Frame format. `pycbc_generate_hwinj` can only use either NR data OR pre-defined waveform models. To create an extra-GR synthetic signal, you can do one of two things:
+
+  1. Add new approximants called "X_PPE" to `pycbc.waveform` that takes GR-based approximant-"X" waveforms from `pycbc.waveform` and applies PPE corrections to them to return an "X" + PPE waveform.
+  1. Create a modified `my_ppe_generate_hwinj` that takes in the user-input approximant "X" and generates its waveform just like `pycbc_generate_hwinj` does, but applies PPE corrections to it before writing to disk. Naturally, new PPE-options will need to be added to this script.
+
+@prayush recommends approach (2.) to start with, as approach (1.) will require a new "X_PPE" for every base BBH GR approximant "X" that we may want to experiment with (e.g. X = EOB, NR, PostNewtonian, etc). However, if we ever want to move to using [pycbc inference](http://pycbc.org/pycbc/latest/html/inference.html) instead of `lalinference` we will need (1.).
