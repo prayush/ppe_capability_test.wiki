@@ -3,7 +3,7 @@ Technical details on which injections to use and how to create them go here.
 ## Important PyCBC Links
  - [Main documentation page](https://pycbc.org/). See this for installation and tutorials.
  - Simulating Advanced LIGO noise: [here](http://pycbc.org/pycbc/latest/html/noise.html). This will use noise curves for GW detectors that are already pre-fed in LAL.
- - Using custom noise curves: [here](http://pycbc.org/pycbc/latest/html/psd.html). @prayush has [uploaded the noise curve](https://github.com/prayush/ppe_capability_test/tree/master/LIGOPsds) that he typically uses for ALIGO at its final design sensitivity.
+ - Using custom noise curves: [here](http://pycbc.org/pycbc/latest/html/psd.html). @prayush has [uploaded the noise curve](https://github.com/prayush/ppe_capability_test/tree/master/LIGOPsds) that is typically used to represent Advanced LIGO at its final design sensitivity.
  - Generating waveforms (GR based): [here](http://pycbc.org/pycbc/latest/html/waveform.html). Note that `pycbc.waveform` module is a thick wrapper around `lalsimulation`.
  - Filtering of time-series data with GW templates: [here](http://pycbc.org/pycbc/latest/html/filter.html).
  - Reading and writing GW "Frame" files: [here](http://pycbc.org/pycbc/latest/html/frame.html).
