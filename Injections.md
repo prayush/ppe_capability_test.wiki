@@ -1,8 +1,91 @@
 Technical details on which injections to use and how to create them go here.
 
-## Notes from Anuradha:
-I have created frame files before using NR waveform and though it might be useful for you. 
-First create hardware injections using:
-`CIT:/home/anuradha.gupta/NR_PRE_PE/0628/M70_i85_mcmc/run-hwinj.sh`
-then the frame files using:
-`CIT:/home/anuradha.gupta/NR_PRE_PE/0628/M70_i85_mcmc/run-insert.sh`
+## Important PyCBC Links
+ - [Main documentation page](https://pycbc.org/). See this for installation and tutorials.
+ - Simulating Advanced LIGO noise: [here](http://pycbc.org/pycbc/latest/html/noise.html). This will use noise curves for GW detectors that are already pre-fed in LAL.
+ - Using custom noise curves: [here](http://pycbc.org/pycbc/latest/html/psd.html). @prayush has [uploaded the noise curve](https://github.com/prayush/ppe_capability_test/tree/master/LIGOPsds) that he typically uses for ALIGO at its final design sensitivity.
+ - Generating waveforms (GR based): [here](http://pycbc.org/pycbc/latest/html/waveform.html). Note that `pycbc.waveform` module is a thick wrapper around `lalsimulation`.
+ - Filtering of time-series data with GW templates: [here](http://pycbc.org/pycbc/latest/html/filter.html).
+ - Reading and writing GW "Frame" files: [here](http://pycbc.org/pycbc/latest/html/frame.html).
+ - Accessing and manipulating data/results for published detections: [here](http://pycbc.org/pycbc/latest/html/catalog.html). **<<==**
+ - Generating "hardware injections" with Pycbc: [here](http://pycbc.org/pycbc/latest/html/hwinj.html). This page explains what "hardware injections" are and how to create them.
+
+
+## Creating injections with NR waveforms directly (Anuradha):
+@anuradha-gupta had created frame files earlier using NR waveforms. This was done as a two-step process.
+
+**(1)** First create hardware injections using:
+`CIT:/home/anuradha.gupta/NR_PRE_PE/0628/M70_i85_mcmc/run-hwinj.sh`:
+
+```
+pycbc_generate_hwinj \
+    --instruments H1 L1 V1 \
+    --numrel-data /home/sebastian.khan/ligo-nr-data/lvcnr-lfs/SXS/SXS_BBH_0628_Res3.h5 \
+    --approximant NR_hdf5 \
+    --order pseudoFourPN  \
+    --waveform-low-frequency-cutoff 20. \
+    --mass1 47.1423434954 \
+    --mass2 22.8607815071 \
+    --spin1x -0.765157057823 \
+    --spin1y -0.343517825829 \
+    --spin1z -0.10730097354 \
+    --spin2x 0.287913356369 \
+    --spin2y 0.283481050715 \
+    --spin2z -0.311507831283 \
+    --inclination 1.4835298641951802 \
+    --polarization 1.42892206 \
+    --ra -1.26157296 \
+    --dec 1.94972503 \
+    --taper TAPER_START \
+    --network-snr 25 \
+    --low-frequency-cutoff 20.0 \
+    --high-frequency-cutoff 1024.0 \
+    --sample-rate H1:4096 L1:4096 V1:4096 \
+    --geocentric-end-time 1126259462.0 \
+    --gps-start-time 1126258960 \
+    --gps-end-time 1126259472 \
+    --strain-high-pass 20 \
+    --psd-model H1:aLIGOZeroDetHighPower L1:aLIGOZeroDetHighPower V1:AdvVirgo \
+    --psd-output H1:'./H1-PSD.txt' L1:'./L1-PSD.txt' V1:'./V1-PSD.txt' \
+    --channel-name H1:FOOBAR L1:FOOBAR V1:FOOBAR
+```
+
+**(2)** Then write the injection to GW `frame` files using:
+`CIT:/home/anuradha.gupta/NR_PRE_PE/0628/M70_i85_mcmc/run-insert.sh`:
+
+```
+GPS_START=1126259452
+
+pycbc_insert_frame_hwinj \
+    --hwinj-file hwinjcbc_1126259456_H1.txt \
+    --hwinj-start-time 1126259456 \
+    --ifo H1 \
+    --output-file H-H1HWINJ_M70i85.gwf \
+    --fake-strain zeroNoise \
+    --gps-start-time ${GPS_START} \
+    --gps-end-time 1126259472 \
+    --sample-rate 4096 \
+    --low-frequency-cutoff 20
+
+pycbc_insert_frame_hwinj \
+    --hwinj-file hwinjcbc_1126259456_L1.txt \
+    --hwinj-start-time 1126259456 \
+    --ifo L1 \
+    --output-file L-L1HWINJ_M70i85.gwf \
+    --fake-strain zeroNoise \
+    --gps-start-time ${GPS_START} \
+    --gps-end-time 1126259472 \
+    --sample-rate 4096 \
+    --low-frequency-cutoff 20
+
+pycbc_insert_frame_hwinj \
+    --hwinj-file hwinjcbc_1126259456_V1.txt \
+    --hwinj-start-time 1126259456 \
+    --ifo V1 \
+    --output-file V-V1HWINJ_M70i85.gwf \
+    --fake-strain zeroNoise \
+    --gps-start-time ${GPS_START} \
+    --gps-end-time 1126259472 \
+    --sample-rate 4096 \
+    --low-frequency-cutoff 20
+```
